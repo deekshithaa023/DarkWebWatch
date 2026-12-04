@@ -21,16 +21,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install CPU PyTorch
 RUN pip install --no-cache-dir \
     torch==1.12.0+cpu \
     torchvision==0.13.0+cpu \
     --extra-index-url https://download.pytorch.org/whl/cpu
 
-# Clone Wavelet-CLIP
 RUN git clone https://github.com/Girish-Krishnan/Wavelet-CLIP.git /app/Wavelet_CLIP
 
-# Install dependencies
 RUN pip install --no-cache-dir \
     numpy==1.21.5 \
     pandas==1.4.2 \
@@ -54,3 +51,6 @@ RUN pip install --no-cache-dir \
     git+https://github.com/openai/CLIP.git
 
 COPY . .
+
+# Keep the container running temporarily
+CMD ["python", "-m", "http.server", "10000", "--bind", "0.0.0.0"]
