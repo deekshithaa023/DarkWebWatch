@@ -1,45 +1,96 @@
-# Deepfake Detection Models
+# ThreatLens AI – Intelligent Deepfake Detection System
 
-Contributors: *Girish Krishnan, Philip Pincencia, Kendrick Nguyen, Genaro Salazar, Benjia Zhang, Jason Yang, Brent Brewster*
+**AI-Powered Cybersecurity | Image Authenticity Detection | Deep Learning**
 
-Faculty Advisor: *Prof. Truong Nguyen*
+## About the Project
 
-This repository contains several baseline models for spotting deepfakes in still images. The code was originally developed for the IEEE SPC DFWild Cup 2025 challenge but can be applied to other datasets. The formal report for the project can be found in `Project_Report.pdf`.
+ThreatLens AI is an intelligent cybersecurity application designed to identify manipulated and AI-generated images using deep learning techniques.
+
+With the increasing use of artificial intelligence to create realistic fake images, detecting digital manipulation has become an important cybersecurity challenge.
+
+ThreatLens AI analyzes uploaded images and classifies them as **Real or Fake** using trained deep learning models. It aims to help users identify potentially manipulated digital content and improve digital media authenticity awareness.
+
+## Key Features
+
+- **AI-Based Deepfake Detection:** Identifies potentially manipulated images using deep learning.
+- **Multiple Model Support:** Supports different architectures such as CNN, ResNet, Inception, ViT and Xception.
+- **Image Classification:** Classifies uploaded images as Real or Fake.
+- **Performance Analysis:** Evaluates model performance using accuracy and ROC-AUC.
+- **Model Training:** Allows training and validation using real and fake image datasets.
+- **Scalable Architecture:** Supports experimentation with different deep learning models.
 
 ## Repository Structure
 
+```text
+threatlens-ai/
+│
+├── deepfake_detection/
+│   ├── dataset.py       # Dataset definitions
+│   ├── main.py          # Main application entry point
+│   ├── models.py        # Deep learning model architectures
+│   └── train.py         # Model training utilities
+│
+├── requirements.txt     # Python dependencies
+├── Dockerfile           # Docker environment configuration
+├── Project_Report.pdf   # Project documentation
+└── README.md            # Project overview
 ```
-deepfake_detection/
-├── dataset.py    # Dataset definitions
-├── main.py       # Command line entry point
-├── models.py     # Model architectures and transforms
-└── train.py      # Training utilities
+
+## Technologies Used
+
+- **Programming Language:** Python
+- **Deep Learning Framework:** PyTorch
+- **Model Library:** timm
+- **Models:** CNN, ResNet, Inception, Vision Transformer (ViT), Xception and Wavelet-CLIP
+- **Evaluation Metrics:** Accuracy and ROC-AUC
+- **Dataset:** DFWild Cup Dataset
+- **Environment:** Docker
+
+## Dataset
+
+The project uses the DFWild Cup dataset, containing real and manipulated images.
+
+The dataset should be arranged into the following directory structure:
+
+```text
+dataset/
+│
+├── train_real/
+├── train_fake/
+├── valid_real/
+└── valid_fake/
 ```
 
-## Requirements
+- `train_real/` – Real images used for training.
+- `train_fake/` – Fake images used for training.
+- `valid_real/` – Real images used for validation.
+- `valid_fake/` – Fake images used for validation.
 
-The project relies on [PyTorch](https://pytorch.org) and [timm](https://github.com/huggingface/pytorch-image-models) for model definitions. Training the Wavelet-CLIP model requires the [Wavelet‑CLIP](https://github.com/Girish-Krishnan/wavelet-clip) repository to be cloned next to this one. You can reproduce a full environment using the provided `Dockerfile`.
+## Installation
 
-You can install the Python dependencies locally with:
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/threatlens-ai.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd threatlens-ai
+```
+
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Dataset
+## Model Training
 
-The DFWild Cup dataset is available at [this link](https://urldefense.com/v3/__https://tcgcr-my.sharepoint.com/:f:/g/personal/md_sahidullah_tcgcrest_org/Ejcnf4dcLLFEiJfRkfCOCb8Bb6P8UPo04Q3x1R13YSeKGg?e=EVnf4G__;!!Mih3wA!HMm1WtS6D9z731ElgcdQVwkmcTz5iV1fmvaVMEH3HQr3B7HJ-0yMpRt2Rq9AtPO2pTNU8oaDsmfz9o2p6xZuFUXeYzY$).
+ThreatLens AI supports multiple deep learning architectures.
 
-After downloading, arrange the images into four folders:
-
-```
-train_real/   train_fake/
-valid_real/   valid_fake/
-```
-
-## Usage
-
-Training is performed through the command line interface. A typical invocation looks like:
+Example command for training a ResNet model:
 
 ```bash
 python -m deepfake_detection.main \
@@ -48,26 +99,53 @@ python -m deepfake_detection.main \
     --train-fake path/to/train_fake \
     --val-real path/to/valid_real \
     --val-fake path/to/valid_fake \
-    --epochs 20 --batch-size 32 --save-model resnet.pth
+    --epochs 20 \
+    --batch-size 32 \
+    --save-model resnet.pth
 ```
 
-### Command Line Arguments
+## Supported Models
 
-| Option | Description | Default |
-| ------ | ----------- | ------- |
-| `--model` | Name of the model to train (`basic_cnn`, `resnet`, `inception`, `vit`, `xception`, `wavelet_clip`) | required |
-| `--train-real` | Directory containing real images for training | required |
-| `--train-fake` | Directory containing fake images for training | required |
-| `--val-real` | Directory with real images for validation | required |
-| `--val-fake` | Directory with fake images for validation | required |
-| `--epochs` | Number of training epochs | `10` |
-| `--batch-size` | Mini-batch size | `32` |
-| `--lr` | Learning rate | `0.001` |
-| `--device` | Device to train on (e.g. `cuda:0`) | automatically chosen |
-| `--save-model` | Path to save the best model weights | not saved |
+| Model | Description |
+|---|---|
+| Basic CNN | Basic convolutional neural network |
+| ResNet | Residual neural network |
+| Inception | Multi-scale feature extraction |
+| ViT | Vision Transformer |
+| Xception | Depthwise separable convolution architecture |
+| Wavelet-CLIP | Wavelet-based and CLIP-related approach |
 
-Supported model names are listed in the table above. Training logs report accuracy and ROC‑AUC for every epoch. If `--save-model` is specified, the best performing checkpoint on the validation set is stored at that path.
+## Model Evaluation
 
-## Citation
+The system evaluates trained models using:
 
-This repository is released under the MIT License. Feel free to use and modify the code for your own research.
+- Accuracy
+- ROC-AUC
+- Validation performance
+- Real vs Fake classification results
+
+These metrics help assess how effectively the models distinguish between authentic and manipulated images.
+
+## Future Enhancements
+
+- Real-time deepfake image detection.
+- Video deepfake detection.
+- Audio authenticity analysis.
+- Explainable AI for identifying manipulated image regions.
+- User-friendly web interface for image uploads.
+- Confidence scores and detailed detection reports.
+- Digital media verification dashboard.
+
+## Project Objective
+
+The primary objective of ThreatLens AI is to strengthen digital media security by using artificial intelligence and deep learning to identify potentially manipulated images and support digital authenticity verification.
+
+## License and Acknowledgements
+
+This project adapts ideas and baseline implementations from publicly available deepfake detection research.
+
+Original implementation and research credits should be retained and acknowledged in accordance with the original repository's MIT License.
+
+**Project Name:** ThreatLens AI  
+**Category:** Cybersecurity / Artificial Intelligence / Deep Learning  
+**Repository:** `threatlens-ai`
